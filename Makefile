@@ -90,7 +90,8 @@ apt-install-packages: ## Install all packages and libraries with `apt intsall`
 	  gnupg-agent \
 	  zsh \
 	  xsel \
-	  urlview
+	  urlview \
+	  jq
 
 .PHONY: install-tpm
 install-tpm: ## Install tmux plugin manager
