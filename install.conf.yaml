@@ -17,6 +17,7 @@
     ~/.zshrc: zshrc
     ~/.config/flake8: config/flake8
     ~/.config/yapf: config/yapf
+    ~/.config/black.toml: config/black.toml
 
 - create:
   - ~/Projects
