@@ -9,7 +9,7 @@
     ~/.fonts: fonts
     ~/.zsh_custom: zsh_custom
     ~/.aliases: aliases
-    ~/.helpful_functions: helpful_functions
+    ~/.zsh_functions: zsh_functions
     ~/.config/alacritty: alacritty
     ~/.gitconfig: gitconfig
     ~/.gitignore: gitignore
