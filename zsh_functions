@@ -1,6 +1,6 @@
-#####################
-# Helpful functions #
-#####################
+#################
+# ZSH functions #
+#################
 
 # Make a local virtualenv
 function local-venv() {
@@ -22,3 +22,4 @@ function init-gomod() {
 function virtualenv_info() {
         [ $VIRTUAL_ENV ] && echo '('`basename $VIRTUAL_ENV`')'
 }
+

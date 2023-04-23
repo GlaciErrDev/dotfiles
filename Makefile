@@ -20,12 +20,6 @@ install-dotfiles: ## Install dotfiles
 	@printf "\033[92m=========Install dotfiles=========\033[0m\n\n"
 	@./install.sh
 
-.PHONY: install-golang
-install-golang: ## Install golang
-	@printf "\033[92m=========Install golang=========\033[0m\n\n"
-	@curl -fsSL https://dl.google.com/go/go${GOLANG_VERSION}.linux-amd64.tar.gz
-	@sudo tar -C /usr/local -xzf go${GOLANG_VERSION}.linux-amd64.tar.gz
-
 .PHONY: install-packages
 install-packages: ## Install brew packages
 	@printf "\033[92m=========Install all packages=========\033[0m\n\n"
