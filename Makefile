@@ -67,7 +67,7 @@ install-python-packages: ## Install python global packages
 	@PATH=$(PYENV_PATH) pip install flake8 mypy pylint black yapf rope ipython pyright
 
 .PHONY: install-nodenv-node
-install-nodenv-node: install-nodenv install-node set-npm-global-directory  ## Install nodenv and node
+install-nodenv-node: install-nodenv install-node set-npm-global-directory install-node-packages  ## Install nodenv and node
 
 NODENV_PATH="${HOME}/.nodenv/bin:${HOME}/.nodenv/shims:${PATH}"
 .PHONY: install-nodenv
@@ -91,6 +91,11 @@ set-npm-global-directory: ## Install npm global directory
 	@printf "\033[92m=========Set npm global directory=========\033[0m\n\n"
 	@mkdir ~/.npm-global
 	@PATH=$(NODENV_PATH) npm config set prefix '~/.npm-global'
+
+.PHONY: install-node-packages
+install-node-packages: ## Install node packages
+	@printf "\033[92m=========Install npm packages=========\033[0m\n\n"
+	@PATH=$(NODENV_PATH) npm install -g nodemon
 
 .PHONY: install-hombrew
 install-hombrew: ## Install homebrew
