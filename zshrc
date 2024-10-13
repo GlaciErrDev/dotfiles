@@ -32,8 +32,6 @@ export CPPFLAGS="-I/usr/local/opt/llvm/include"
 ZSH_CUSTOM=$HOME/.zsh_custom
 ZSH_THEME="custom"
 
-plugins=(git)
-
 export ZSH_DISABLE_COMPFIX=true
 source $ZSH/oh-my-zsh.sh
 
@@ -69,6 +67,10 @@ eval "$(pyenv virtualenv-init -)"
 export PATH="$HOME/.nodenv/bin:$PATH"
 eval "$(nodenv init -)"
 # nodenv end
+
+# Zoxide
+eval "$(zoxide init --cmd cd zsh)"
+# zoxide end
 
 export PATH=~/.npm-global/bin:$PATH
 
