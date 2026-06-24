@@ -15,15 +15,14 @@
 - create:
   - ~/.gem
   - ~/Projects
-  - ~/bin
   - ~/tools
 
 - link:
+    ~/bin: bin
     ~/.fonts: fonts
     ~/.zsh_custom: zsh_custom
     ~/.aliases: aliases
     ~/.zsh_functions: zsh_functions
-    ~/.config/alacritty: alacritty
     ~/.gitconfig: gitconfig
     ~/.gitignore: gitignore
     ~/.tmux.conf: tmux/tmux.conf
@@ -34,6 +33,5 @@
     ~/.config/wezterm: wezterm
     ~/.config/yazi: yazi
     ~/.config/btop/themes: btop/themes
-    ~/.config/delta: delta
     ~/.config/stylua.toml: config/stylua.toml
     ~/.config/yapf: config/yapf
