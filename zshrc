@@ -43,9 +43,6 @@ source $HOME/.additional_exports
 
 export LANG=en_US.UTF-8
 
-# Flutter
-export PATH="$PATH:$HOME/tools/flutter/bin"
-# flutter end
 
 # java
 export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-16.0.2.jdk/Contents/Home
