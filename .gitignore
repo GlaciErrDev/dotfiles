@@ -5,3 +5,8 @@
 Thumbs.db
 
 .uuid
+
+# Yazi editor backups and non-toml files
+yazi/*.toml-e
+yazi/*-*
+yazi/plugins/
