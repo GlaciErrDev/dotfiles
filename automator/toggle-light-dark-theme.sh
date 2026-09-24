@@ -1,8 +1,6 @@
-export PATH=/opt/homebrew/bin:$PATH
+tmp=$(mktemp)
 
-# By default, would be applied DARK theme
-CATPPUCCIN_LATTE_1="catppuccin-latte"
-CATPPUCCIN_MOCHA_1="catppuccin-mocha"
+export PATH=/opt/homebrew/bin:$PATH
 
 CATPPUCCIN_LATTE_2="latte"
 CATPPUCCIN_MOCHA_2="mocha"
@@ -13,8 +11,11 @@ CATPPUCCIN_MOCHA_3="Mocha"
 BTOP_CATPPUCCIN_LATTE="$HOME/.config/btop/themes/catppuccin_latte.theme"
 BTOP_CATPPUCCIN_MOCHA="$HOME/.config/btop/themes/catppuccin_mocha.theme"
 
-PREV_TMUX_THEME=$CATPPUCCIN_LATTE_2
-NEXT_TMUX_THEME=$CATPPUCCIN_MOCHA_2
+TOKYONIGHT_DAY="day"
+TOKYONIGHT_NIGHT="night"
+
+PREV_TMUX_THEME=$TOKYONIGHT_DAY
+NEXT_TMUX_THEME=$TOKYONIGHT_NIGHT
 PREV_BAT_THEME=$CATPPUCCIN_LATTE_3
 NEXT_BAT_THEME=$CATPPUCCIN_MOCHA_3
 PREV_WEZTERM_THEME=$CATPPUCCIN_LATTE_3
@@ -27,8 +28,8 @@ APPLIED_THEME="DARK"
 # Check if Dark theme was applied
 DARK_MODE=$(osascript -l JavaScript -e "Application('System Events').appearancePreferences.darkMode.get()")
 if $DARK_MODE; then
-  PREV_TMUX_THEME=$CATPPUCCIN_MOCHA_2
-  NEXT_TMUX_THEME=$CATPPUCCIN_LATTE_2
+  PREV_TMUX_THEME=$TOKYONIGHT_NIGHT
+  NEXT_TMUX_THEME=$TOKYONIGHT_DAY
   PREV_BAT_THEME=$CATPPUCCIN_MOCHA_3
   NEXT_BAT_THEME=$CATPPUCCIN_LATTE_3
   PREV_WEZTERM_THEME=$CATPPUCCIN_MOCHA_3
@@ -40,7 +41,7 @@ if $DARK_MODE; then
 fi
 
 # change tmux theme
-sed "s/$PREV_TMUX_THEME/$NEXT_TMUX_THEME/g" <$HOME/.tmux.conf 1<>$HOME/.tmux.conf
+sed "s/set -g @powerkit_theme_variant \"$PREV_TMUX_THEME\"/set -g @powerkit_theme_variant \"$NEXT_TMUX_THEME\"/g" "$HOME/.tmux.conf" >"$tmp" && mv "$tmp" "$HOME/.tmux.conf"
 # reload tmux config
 tmux source-file ~/.tmux.conf
 # change bat theme
