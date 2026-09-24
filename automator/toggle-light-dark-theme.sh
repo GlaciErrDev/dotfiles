@@ -18,8 +18,6 @@ PREV_TMUX_THEME=$TOKYONIGHT_DAY
 NEXT_TMUX_THEME=$TOKYONIGHT_NIGHT
 PREV_BAT_THEME=$CATPPUCCIN_LATTE_3
 NEXT_BAT_THEME=$CATPPUCCIN_MOCHA_3
-PREV_WEZTERM_THEME=$CATPPUCCIN_LATTE_3
-NEXT_WEZTERM_THEME=$CATPPUCCIN_MOCHA_3
 PREV_YAZI_THEME=$CATPPUCCIN_LATTE_2
 NEXT_YAZI_THEME=$CATPPUCCIN_MOCHA_2
 NEXT_BTOP_THEME=$BTOP_CATPPUCCIN_MOCHA
@@ -32,8 +30,6 @@ if $DARK_MODE; then
   NEXT_TMUX_THEME=$TOKYONIGHT_DAY
   PREV_BAT_THEME=$CATPPUCCIN_MOCHA_3
   NEXT_BAT_THEME=$CATPPUCCIN_LATTE_3
-  PREV_WEZTERM_THEME=$CATPPUCCIN_MOCHA_3
-  NEXT_WEZTERM_THEME=$CATPPUCCIN_LATTE_3
   PREV_YAZI_THEME=$CATPPUCCIN_MOCHA_2
   NEXT_YAZI_THEME=$CATPPUCCIN_LATTE_2
   NEXT_BTOP_THEME=$BTOP_CATPPUCCIN_LATTE
@@ -52,8 +48,6 @@ sed -i -E 's|\(^color_theme = \"\).*\(\"$\)|\1'$NEXT_BTOP_THEME'\2|' $HOME/.conf
 ps aux | grep btop | awk '{print $11 " " $2}' | grep btop | awk '{print $2}' | xargs kill -s USR2
 # change macos theme
 osascript -l JavaScript -e "Application('System Events').appearancePreferences.darkMode.set(!$DARK_MODE)" >/dev/null 2>&1
-# change wezterm theme
-sed -i -e "s/$PREV_WEZTERM_THEME/$NEXT_WEZTERM_THEME/" $HOME/.config/wezterm/wezterm.lua
 # change yazi theme
 sed -i -e "s/$PREV_YAZI_THEME/$NEXT_YAZI_THEME/" $HOME/.config/yazi/theme.toml
 # notification message
