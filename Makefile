@@ -11,6 +11,7 @@ setup: install-dotfiles \
   install-nodenv-node \
   install-fzf \
   install-oh-my-zsh \
+  relink-dotfiles \
 	post-install ## Install development environment
 
 .PHONY: post-install
@@ -139,8 +140,8 @@ install-node-packages: ## Install node packages
 	@printf "\033[92m=========Install npm packages=========\033[0m\n\n"
 	@PATH=$(NODENV_PATH) npm install -g nodemon
 
-.PHONY: install-hombrew
-install-hombrew: ## Install homebrew
+.PHONY: install-homebrew
+install-homebrew: ## Install homebrew
 	@printf "\033[92m=========Install homebrew=========\033[0m\n\n"
 	@/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
@@ -161,8 +162,13 @@ install-oh-my-zsh: ## Install oh-my-zsh
 	@printf "\033[92m=========Install oh-my-zsh=========\033[0m\n\n"
 	@rm -rf ${HOME}/.oh-my-zsh
 	@git clone https://github.com/ohmyzsh/ohmyzsh.git ${HOME}/.oh-my-zsh
-	if [ ${SHELL} != "/bin/zsh" ]; then chsh -s /bin/zsh; fi;
+	if [ "$$SHELL" != "/bin/zsh" ]; then chsh -s /bin/zsh; fi
 
+
+.PHONY: relink-dotfiles
+relink-dotfiles: ## Re-apply dotbot links
+	@printf "\033[92m=========Re-apply dotfiles links=========\033[0m\n\n"
+	@./install.sh
 
 .PHONY: help
 # got from :https://marmelab.com/blog/2016/02/29/auto-documented-makefile.html
