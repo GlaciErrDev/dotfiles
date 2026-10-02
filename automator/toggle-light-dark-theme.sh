@@ -1,54 +1,61 @@
-tmp=$(mktemp)
+#!/bin/sh
+# Toggle the light/dark theme: macOS appearance + tmux, bat, yazi, btop.
+# Target state is derived from the current macOS appearance, so re-running is a no-op.
 
-export PATH=/opt/homebrew/bin:$PATH
+set -u
 
-CATPPUCCIN_LATTE_2="latte"
-CATPPUCCIN_MOCHA_2="mocha"
+# Hotkey/Automator invocations get a bare PATH; cover both brew prefixes.
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 
-CATPPUCCIN_LATTE_3="Latte"
-CATPPUCCIN_MOCHA_3="Mocha"
+# Follow symlinks to the real file, so in-place edits land in the dotfiles repo
+# and never replace a dotbot-managed symlink with a plain file.
+resolve() {
+  p=$1
+  while [ -L "$p" ]; do
+    t=$(readlink "$p")
+    case $t in /*) ;; *) t=$(dirname "$p")/$t ;; esac
+    p=$t
+  done
+  printf '%s' "$p"
+}
 
-BTOP_CATPPUCCIN_LATTE="$HOME/.config/btop/themes/catppuccin_latte.theme"
-BTOP_CATPPUCCIN_MOCHA="$HOME/.config/btop/themes/catppuccin_mocha.theme"
+# In-place sed with no backup file; the empty '' suffix is explicit so the next
+# flag (-E) is never mistaken for a backup suffix by BSD or GNU sed.
+sedconf() { # sedconf <path> <script>
+  f=$(resolve "$1")
+  [ -f "$f" ] && sed -i '' -E -e "$2" "$f"
+}
 
-TOKYONIGHT_DAY="day"
-TOKYONIGHT_NIGHT="night"
+DARK=$(osascript -l JavaScript -e "Application('System Events').appearancePreferences.darkMode.get()")
 
-PREV_TMUX_THEME=$TOKYONIGHT_DAY
-NEXT_TMUX_THEME=$TOKYONIGHT_NIGHT
-PREV_BAT_THEME=$CATPPUCCIN_LATTE_3
-NEXT_BAT_THEME=$CATPPUCCIN_MOCHA_3
-PREV_YAZI_THEME=$CATPPUCCIN_LATTE_2
-NEXT_YAZI_THEME=$CATPPUCCIN_MOCHA_2
-NEXT_BTOP_THEME=$BTOP_CATPPUCCIN_MOCHA
-APPLIED_THEME="DARK"
-
-# Check if Dark theme was applied
-DARK_MODE=$(osascript -l JavaScript -e "Application('System Events').appearancePreferences.darkMode.get()")
-if $DARK_MODE; then
-  PREV_TMUX_THEME=$TOKYONIGHT_NIGHT
-  NEXT_TMUX_THEME=$TOKYONIGHT_DAY
-  PREV_BAT_THEME=$CATPPUCCIN_MOCHA_3
-  NEXT_BAT_THEME=$CATPPUCCIN_LATTE_3
-  PREV_YAZI_THEME=$CATPPUCCIN_MOCHA_2
-  NEXT_YAZI_THEME=$CATPPUCCIN_LATTE_2
-  NEXT_BTOP_THEME=$BTOP_CATPPUCCIN_LATTE
-  APPLIED_THEME="LIGHT"
+if [ "$DARK" = "true" ]; then
+  MODE=LIGHT NEXT_DARK=false
+  TMUX_VARIANT="day"
+  BAT_LINE='--theme="Catppuccin Latte"'
+  YAZI_LINE='use = "catppuccin-latte"'
+  BTOP_THEME="$HOME/.config/btop/themes/catppuccin_latte.theme"
+else
+  MODE=DARK NEXT_DARK=true
+  TMUX_VARIANT="night"
+  BAT_LINE='--theme="Catppuccin Mocha"'
+  YAZI_LINE='use = "catppuccin-mocha"'
+  BTOP_THEME="$HOME/.config/btop/themes/catppuccin_mocha.theme"
 fi
 
-# change tmux theme
-sed "s/set -g @powerkit_theme_variant \"$PREV_TMUX_THEME\"/set -g @powerkit_theme_variant \"$NEXT_TMUX_THEME\"/g" "$HOME/.tmux.conf" >"$tmp" && mv "$tmp" "$HOME/.tmux.conf"
-# reload tmux config
-tmux source-file ~/.tmux.conf
-# change bat theme
-sed -i -e "s/$PREV_BAT_THEME/$NEXT_BAT_THEME/" $HOME/.config/bat/config
-# change btop theme
-sed -i -E 's|\(^color_theme = \"\).*\(\"$\)|\1'$NEXT_BTOP_THEME'\2|' $HOME/.config/btop/btop.conf
-# send the USR2 signal to the process to make it reload the configuration from disk
-ps aux | grep btop | awk '{print $11 " " $2}' | grep btop | awk '{print $2}' | xargs kill -s USR2
-# change macos theme
-osascript -l JavaScript -e "Application('System Events').appearancePreferences.darkMode.set(!$DARK_MODE)" >/dev/null 2>&1
-# change yazi theme
-sed -i -e "s/$PREV_YAZI_THEME/$NEXT_YAZI_THEME/" $HOME/.config/yazi/theme.toml
-# notification message
-echo $APPLIED_THEME
+# tmux: rewrite the variant, reload if a server is running
+sedconf "$HOME/.tmux.conf" \
+  "s|^set -g @powerkit_theme_variant \"[^\"]*\"$|set -g @powerkit_theme_variant \"$TMUX_VARIANT\"|"
+tmux source-file "$HOME/.tmux.conf" 2>/dev/null || true
+
+# Persistent configs, picked up on next start
+sedconf "$HOME/.config/bat/config" "s|^--theme=.*$|$BAT_LINE|"
+sedconf "$HOME/.config/yazi/theme.toml" "s|^use = \".*\"$|$YAZI_LINE|"
+sedconf "$HOME/.config/btop/btop.conf" "s|^color_theme = \".*\"$|color_theme = \"$BTOP_THEME\"|"
+
+# Running btop: reload its config (quiet no-op if not running)
+pkill -s USR2 -x btop || true
+
+# Flip the system appearance last, so the desktop and terminal themes land together
+osascript -l JavaScript -e "Application('System Events').appearancePreferences.darkMode.set($NEXT_DARK)" >/dev/null 2>&1
+
+echo "$MODE"
