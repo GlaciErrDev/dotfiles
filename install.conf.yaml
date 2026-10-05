@@ -20,7 +20,6 @@
 - link:
     ~/bin: bin
     ~/.fonts: fonts
-    ~/.zsh_custom: zsh_custom
     ~/.aliases: aliases
     ~/.zsh_functions: zsh_functions
     ~/.gitconfig: gitconfig
