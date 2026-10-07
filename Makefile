@@ -28,11 +28,15 @@ install-dotfiles: ## Install dotfiles
 install-packages: install-brew-casks install-brew-packages ## Install all tools and packages
 
 .PHONY: install-brew-casks
-install-brew-casks: ## Install brew casks
+install-brew-casks: ## Install brew casks (macOS only; skipped on Linux)
 	@printf "\033[92m=========Install brew casks=========\033[0m\n\n"
-	@brew install --cask \
-		lulu \
-		font-hack-nerd-font
+	@if [ "$$(uname)" = "Darwin" ]; then \
+		brew install --cask \
+			lulu \
+			font-hack-nerd-font; \
+	else \
+		echo "skipping brew casks on $$(uname) (macOS-only)"; \
+	fi
 
 
 .PHONY: install-brew-packages
