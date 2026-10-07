@@ -37,7 +37,7 @@ Create these files for personal overrides:
 
 **CLI:** ripgrep, fd, eza, bat, btop, jq, yazi
 
-**Languages:** Python 3.12.4, Node 20.16.0, Go
+**Languages:** Python 3.14.8, Node 24.21.0, Go
 
 **Dev Tools:** Black, Pylint, Mypy, Pyright, Flake8, StyLua, YAPF
 
