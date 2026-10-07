@@ -47,7 +47,6 @@ install-brew-packages: ## Install brew packages
 	  tmux-xpanes \
 	  golang \
 	  eza \
-	  btop \
 	  urlview \
 	  ripgrep \
 	  jq \
