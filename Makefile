@@ -159,7 +159,7 @@ install-fzf: ## Install fzf
 	@yes | ${HOME}/.fzf/install
 
 .PHONY: relink-dotfiles
-relink-dotfiles: ## Re-apply dotbot links
+relink-dotfiles: ## Re-apply all dotbot links
 	@printf "\033[92m=========Re-apply dotfiles links=========\033[0m\n\n"
 	@./install.sh
 
