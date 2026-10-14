@@ -33,6 +33,7 @@
     ~/.config/ghostty/config: ghostty/config
     ~/.config/stylua.toml: config/stylua.toml
     ~/.config/yapf: config/yapf
+    ~/.config/lazygit: lazygit
     ~/.omp/agent/config.yml: omp/agent/config.yml
     ~/.omp/agent/models.yml: omp/agent/models.yml
     ~/.omp/plugins/package.json: omp/plugins/package.json

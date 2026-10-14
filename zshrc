@@ -77,6 +77,12 @@ source $HOME/.additional_exports
 
 export LANG=en_US.UTF-8
 
+# --- XDG ---------------------------------------------------------------
+# lazygit (and other XDG-aware apps) resolve their config dir from this;
+# without it, macOS falls back to ~/Library/Application Support and
+# ignores the dotbot-linked ~/.config
+export XDG_CONFIG_HOME="$HOME/.config"
+
 
 # java
 export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-16.0.2.jdk/Contents/Home
