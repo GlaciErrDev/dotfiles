@@ -11,6 +11,10 @@
   - touch ~/.private_aliases
   - touch ~/.private_functions
   - touch ~/.additional_exports
+  - command: sh scripts/prepare-lazygit.sh
+    description: Preserve lazygit config and state
+    stdout: true
+    stderr: true
 
 - create:
   - ~/.gem
@@ -33,7 +37,11 @@
     ~/.config/ghostty/config: ghostty/config
     ~/.config/stylua.toml: config/stylua.toml
     ~/.config/yapf: config/yapf
-    ~/.config/lazygit: lazygit
+    # Do not remove a destination if the preparation step failed.
+    ~/.config/lazygit/config.yml:
+      path: lazygit/config.yml
+      force: false
+      relink: false
     ~/.omp/agent/config.yml: omp/agent/config.yml
     ~/.omp/agent/models.yml: omp/agent/models.yml
     ~/.omp/plugins/package.json: omp/plugins/package.json

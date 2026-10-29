@@ -16,6 +16,11 @@ cd "${HOME}/.dotfiles"
 make setup
 ```
 
+The lazygit installer preserves existing state and backs up a previous
+`config.yml` as `config.yml.before-dotfiles` (numbered if necessary).
+Older directory links are migrated to a directory with only `config.yml`
+linked into this repo.
+
 ## Prerequisites
 
 **macOS:** Homebrew (`/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`)
