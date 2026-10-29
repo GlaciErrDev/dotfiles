@@ -9,8 +9,7 @@ Thumbs.db
 # omp writes a lock next to the config when it resolves the symlink
 omp/agent/config.yml.lock
 
-# Lazygit runtime state (written into the dotbot-linked dir since
-# XDG_CONFIG_HOME points at ~/.config
+# Runtime state may remain here from the former lazygit directory link.
 lazygit/state.yml
 lazygit/github_pull_requests.json
 lazygit/development.log
