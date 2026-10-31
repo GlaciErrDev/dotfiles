@@ -22,7 +22,18 @@ path-append() {
   done
 }
 
-eval "$(/opt/homebrew/bin/brew shellenv)"
+# Find Homebrew on PATH or at its standard macOS and Linux locations.
+if command -v brew >/dev/null 2>&1; then
+  eval "$(brew shellenv)"
+else
+  for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+    if [[ -x "$brew_bin" ]]; then
+      eval "$("$brew_bin" shellenv)"
+      break
+    fi
+  done
+  unset brew_bin
+fi
 
 path-prepend /usr/local/sbin
 path-prepend "$HOME/.local/bin"
@@ -84,9 +95,20 @@ export LANG=en_US.UTF-8
 export XDG_CONFIG_HOME="$HOME/.config"
 
 
-# java
-export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-16.0.2.jdk/Contents/Home
-# java end
+# Preserve an existing Java selection; otherwise try the configured JDK and
+# the platform's default JDK discovery.
+if [[ -z "${JAVA_HOME:-}" ]]; then
+  if [[ -d /Library/Java/JavaVirtualMachines/jdk-16.0.2.jdk/Contents/Home ]]; then
+    export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-16.0.2.jdk/Contents/Home
+  elif [[ -x /usr/libexec/java_home ]]; then
+    if java_home_value=$(/usr/libexec/java_home 2>/dev/null); then
+      export JAVA_HOME="$java_home_value"
+    fi
+    unset java_home_value
+  elif [[ -d /usr/lib/jvm/default-java ]]; then
+    export JAVA_HOME=/usr/lib/jvm/default-java
+  fi
+fi
 
 # golang
 path-append "$(go env GOPATH)/bin"
@@ -120,8 +142,13 @@ path-prepend "$HOME/.npm-global/bin"
 export FZF_DEFAULT_COMMAND='rg --files --no-ignore --hidden --follow --glob "!.git/*"'
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
-. "$HOME/.cargo/env"
-path-prepend /opt/homebrew/opt/libpq/bin
+# Cargo is optional; resolve libpq from the installed Homebrew prefix.
+[[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
+if command -v brew >/dev/null 2>&1; then
+  libpq_prefix="$(brew --prefix libpq 2>/dev/null)"
+  [[ -d "$libpq_prefix/bin" ]] && path-prepend "$libpq_prefix/bin"
+  unset libpq_prefix
+fi
 
 # Zig
 path-append "$HOME/Downloads/zig-macos"
@@ -129,8 +156,18 @@ path-append "$HOME/Downloads/zig-macos"
 # opencode
 path-prepend "$HOME/.opencode/bin"
 
-# Docker Podman
-export DOCKER_HOST="unix://$HOME/.local/share/containers/podman/machine/podman.sock"
+# Preserve an explicit Docker endpoint; otherwise use the platform's
+# rootless Podman socket.
+if [[ -z "${DOCKER_HOST:-}" ]]; then
+  if [[ "$(uname -s)" == Darwin ]] && command -v podman >/dev/null 2>&1; then
+    if podman_socket="$(podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.Path}}' 2>/dev/null)" && [[ -n "$podman_socket" ]]; then
+      export DOCKER_HOST="unix://$podman_socket"
+    fi
+    unset podman_socket
+  elif [[ "$(uname -s)" == Linux ]]; then
+    export DOCKER_HOST="unix://${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/podman/podman.sock"
+  fi
+fi
 export PODMAN_COMPOSE_WARNING_LOGS=false
 
 # bun

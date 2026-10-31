@@ -74,6 +74,8 @@ function dco() {
 
 alias cat='bat'
 
+alias ..='cd ..'
+
 alias cddot='cd ~/.dotfiles'
 alias cdnot='cd ~/.notes'
 alias cdreq='cd ~/.requests'
