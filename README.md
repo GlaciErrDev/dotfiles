@@ -1,52 +1,31 @@
 # Dotfiles
 
-Personal macOS development environment configuration.
-
-## Features
-
-- Tmux with plugins and catppuccin theme
-- Zsh with a native prompt, cached completions and custom functions
-- CLI tools: ripgrep, fd, bat, eza, fzf, zoxide
+Personal macOS and Ubuntu development environment configuration.
 
 ## Installation
 
+On Ubuntu, install the bootstrap tools:
+
 ```bash
-git clone git@github.com:glacierrdev/dotfiles.git "${HOME}/.dotfiles"
+sudo apt-get update
+sudo apt-get install -y git make curl ca-certificates
+```
+
+On macOS, install the Command Line Tools:
+
+```bash
+xcode-select --install
+```
+
+Then clone and install:
+
+```bash
+git clone https://github.com/glacierrdev/dotfiles.git "${HOME}/.dotfiles"
 cd "${HOME}/.dotfiles"
 make setup
 ```
 
-The lazygit installer preserves existing state and backs up a previous
-`config.yml` as `config.yml.before-dotfiles` (numbered if necessary).
-Older directory links are migrated to a directory with only `config.yml`
-linked into this repo.
-
-## Prerequisites
-
-**macOS:** Homebrew (`/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"`)
-
-**Linux:** `sudo apt install git curl build-essential`
-
-## Customization
-
-Create these files for personal overrides:
-
-- `~/.private_aliases` - Custom aliases
-- `~/.private_functions` - Custom shell functions
-- `~/.additional_exports` - Additional environment variables
-
-## Tools Included
-
-
-**Shell:** Zsh, Tmux, Fzf, Zoxide
-
-**CLI:** ripgrep, fd, eza, bat, jq, yazi
-
-**Languages:** Python 3.14.8, Node 24.21.0, Go
-
-**Dev Tools:** Black, Pylint, Mypy, Pyright, Flake8, StyLua, YAPF
-
-## Updates
+## Updating
 
 ```bash
 cd ~/.dotfiles
