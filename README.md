@@ -31,3 +31,7 @@ make setup
 cd ~/.dotfiles
 git pull && make setup
 ```
+
+## Gmail helper
+
+`.gmail-auth` reauthorizes an existing `gws` Gmail client and checks filter access without displaying filters. It requires the OAuth client configuration and `npx` with Node.js 18 or newer. It uses the Gmail REST API, so Google's AI-agent MCP policy applies.
