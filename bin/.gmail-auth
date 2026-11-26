@@ -1,0 +1,30 @@
+#!/usr/bin/env sh
+
+set -eu
+
+if [ -d /private/tmp ]; then
+  cd -P /private/tmp
+else
+  cd -P /tmp
+fi
+
+for dotenv in "$PWD/.env" "$PWD/../.env" /.env; do
+  if [ -e "$dotenv" ] || [ -L "$dotenv" ]; then
+    printf 'Not running: %s exists\n' "$dotenv" >&2
+    exit 1
+  fi
+done
+
+export NODENV_VERSION=system
+scopes='https://www.googleapis.com/auth/gmail.settings.basic,https://www.googleapis.com/auth/gmail.labels,https://www.googleapis.com/auth/gmail.readonly,https://www.googleapis.com/auth/gmail.modify'
+
+npx --yes @googleworkspace/cli@0.22.5 auth login --scopes "$scopes"
+
+if npx --yes @googleworkspace/cli@0.22.5 gmail users settings filters list \
+  --params '{"userId":"me"}' >/dev/null; then
+  printf 'Gmail filter access is working.\n'
+else
+  status=$?
+  printf 'Sign-in completed, but Gmail filter access could not be verified.\n' >&2
+  exit "$status"
+fi
