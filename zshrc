@@ -26,7 +26,7 @@ path-append() {
 if command -v brew >/dev/null 2>&1; then
   eval "$(brew shellenv)"
 else
-  for brew_bin in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+  for brew_bin in /opt/homebrew/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
     if [[ -x "$brew_bin" ]]; then
       eval "$("$brew_bin" shellenv)"
       break
@@ -156,19 +156,14 @@ path-append "$HOME/Downloads/zig-macos"
 # opencode
 path-prepend "$HOME/.opencode/bin"
 
-# Preserve an explicit Docker endpoint; otherwise use the platform's
-# rootless Podman socket.
-if [[ -z "${DOCKER_HOST:-}" ]]; then
-  if [[ "$(uname -s)" == Darwin ]] && command -v podman >/dev/null 2>&1; then
-    if podman_socket="$(podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.Path}}' 2>/dev/null)" && [[ -n "$podman_socket" ]]; then
-      export DOCKER_HOST="unix://$podman_socket"
-    fi
-    unset podman_socket
-  elif [[ "$(uname -s)" == Linux ]]; then
+# Preserve an explicit Docker endpoint. Linux defaults to rootless Podman;
+# macOS uses the selected Docker context instead.
+if [[ "$(uname -s)" == Linux ]]; then
+  if [[ -z "${DOCKER_HOST:-}" ]]; then
     export DOCKER_HOST="unix://${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/podman/podman.sock"
   fi
+  export PODMAN_COMPOSE_WARNING_LOGS=false
 fi
-export PODMAN_COMPOSE_WARNING_LOGS=false
 
 # bun
 export BUN_INSTALL="$HOME/.bun"
@@ -180,3 +175,6 @@ path-prepend "$BUN_INSTALL/bin"
 # Self-heals duplicates inherited from stale parent environments (tmux server
 # environment, nested shells, tools that spawn login shells).
 typeset -U path
+
+# Added by Kiri: its docker and kiri commands (kiri setup --uninstall removes this)
+case ":$PATH:" in *":$HOME/.kiri/bin:"*) ;; *) export PATH="$PATH:$HOME/.kiri/bin" ;; esac

@@ -1,6 +1,7 @@
 # Dotfiles
 
-Personal macOS and Ubuntu development environment configuration.
+Personal development environment configuration for Apple Silicon Macs running
+macOS 14 or later, and Ubuntu.
 
 ## Installation
 
@@ -24,6 +25,13 @@ git clone https://github.com/glacierrdev/dotfiles.git "${HOME}/.dotfiles"
 cd "${HOME}/.dotfiles"
 make setup
 ```
+
+On macOS, setup selects the Kiri Docker context and configures
+`/var/run/docker.sock` for clients that do not use contexts. macOS asks for
+administrator permission to install the socket helper. If another engine owns
+that socket, setup leaves it untouched and stops; release it before rerunning.
+An explicit `DOCKER_HOST` or `DOCKER_CONTEXT` still takes precedence and must
+point to a reachable engine. Ubuntu continues to use rootless Podman.
 
 ## Updating
 
