@@ -87,15 +87,15 @@ install-brew-packages: ## Install brew packages
 	  imagemagick \
 	  font-symbols-only-nerd-font
 
-# Install configured applications; Intel Macs need the supported Podman package.
+# Install configured applications, including macOS-specific packages.
 .PHONY: install-config-packages
 install-config-packages: ## Install tools and applications used by the configs
 	@PATH="$(PATH)" brew install bun docker docker-compose lazygit lazydocker zig
 	@if [ "$$(uname)" = "Darwin" ]; then \
 		brew install blueutil ffmpeg libpq mpv yt-dlp reattach-to-user-namespace \
 		  openssl@3 readline sqlite xz zlib tcl-tk pkgconf && \
-		{ if [ "$$(uname -m)" = x86_64 ]; then bash scripts/install-intel-podman.sh; else brew install podman; fi; } && \
-		brew install --cask ghostty google-chrome hammerspoon temurin; \
+		brew install --cask ghostty google-chrome hammerspoon temurin && \
+		brew install --cask libracoder/kiri/kiri; \
 	fi
 
 .PHONY: install-tmux
@@ -226,7 +226,7 @@ relink-dotfiles: ## Re-apply all dotbot links
 install-integrations: ## Install configured application integrations
 	@bash scripts/install-integrations.sh
 
-# Start the configured Podman engine and verify the Docker-compatible socket.
+# Start the platform's container engine and verify its Docker-compatible API.
 .PHONY: install-containers
 install-containers: ## Start and verify the configured container engine
 	@bash scripts/install-containers.sh
