@@ -2,7 +2,7 @@ symbolPreset: nerd
 theme:
   dark: dark-tokyo-night
   light: light-tokyo-night
-setupVersion: 2
+setupVersion: 3
 tools:
   approvalMode: yolo
 dev:
@@ -16,10 +16,8 @@ statusLine:
 composer:
   shape: box
 modelRoles:
-  default: splash/unsloth/Qwen3.8-27B-GGUF:Q8_0:xhigh
-task:
-  maxConcurrency: 1
-  maxRecursionDepth: 0
+  default: openai-codex/gpt-6.1-terra:max
+  smol: openai-codex/gpt-6-luna
 workspace:
   additionalDirectories:
     - ~/.docs
@@ -28,4 +26,13 @@ skills:
   customDirectories:
     - ~/.docs/skills
 compaction:
-  thresholdPercent: 70
+  thresholdPercent: 85
+update:
+  auto: false
+task:
+  agentModelOverrides:
+    scout: "@smol"
+    sonic: "@smol"
+    task: "@smol"
+    reviewer: "@smol"
+    security-reviewer: "@smol"

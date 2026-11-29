@@ -1,31 +1,23 @@
 providers:
   splash:
-    baseUrl: http://127.0.0.1:8000/v1
+    baseUrl: http://127.0.0.1:8899/v1
     api: openai-responses
     apiKey: dummy
     models:
-      - id: incoai/Qwen3.6-35B-A3B-Splash
-        input:
-          - text
-        contextWindow: 262144
-        maxTokens: 32000
+      - id: unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_M
+        name: Inkling 2 Mini (UD-Q4_K_M)
         reasoning: true
+        input: [text, image]
+        contextWindow: 1010000
+        maxTokens: 32000
         thinkingLevelMap:
           xhigh: xhigh
-      - id: incoai/Qwen3.8-27B-Splash
-        input:
-          - text
-        contextWindow: 262144
-        maxTokens: 32000
+      - id: unsloth/Inkling-2-Mini-GGUF:UD-Q8_K_XL
+        name: Inkling 2 Mini (UD-Q8_K_XL)
         reasoning: true
-        thinkingLevelMap:
-          xhigh: xhigh
-      - id: unsloth/Qwen3.8-27B-GGUF:Q8_0
-        input:
-          - text
-        contextWindow: 262144
+        input: [text, image]
+        contextWindow: 1010000
         maxTokens: 32000
-        reasoning: true
         thinkingLevelMap:
           xhigh: xhigh
     compat:
