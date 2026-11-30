@@ -33,6 +33,10 @@ that socket, setup leaves it untouched and stops; release it before rerunning.
 An explicit `DOCKER_HOST` or `DOCKER_CONTEXT` still takes precedence and must
 point to a reachable engine. Ubuntu continues to use rootless Podman.
 
+Homebrew setup installs llama.cpp on macOS and Ubuntu. On macOS, it also
+installs Transmission, LocalSend, Search and blueutil. Splash is installed on
+macOS 26.4 or later.
+
 ## Updating
 
 ```bash

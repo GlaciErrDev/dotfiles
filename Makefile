@@ -52,7 +52,10 @@ install-brew-casks: ## Install brew casks (macOS only; skipped on Linux)
 	@if [ "$$(uname)" = "Darwin" ]; then \
 		brew install --cask \
 			lulu \
-			font-hack-nerd-font; \
+			font-hack-nerd-font \
+			transmission \
+			localsend \
+			driceroland/tap/search; \
 	else \
 		echo "skipping brew casks on $$(uname) (macOS-only)"; \
 	fi
@@ -85,7 +88,8 @@ install-brew-packages: ## Install brew packages
 	  fd \
 	  zoxide \
 	  imagemagick \
-	  font-symbols-only-nerd-font
+	  font-symbols-only-nerd-font \
+	  llama.cpp
 
 # Install configured applications, including macOS-specific packages.
 .PHONY: install-config-packages
@@ -95,7 +99,14 @@ install-config-packages: ## Install tools and applications used by the configs
 		brew install blueutil ffmpeg libpq mpv yt-dlp reattach-to-user-namespace \
 		  openssl@3 readline sqlite xz zlib tcl-tk pkgconf && \
 		brew install --cask ghostty google-chrome hammerspoon temurin && \
-		brew install --cask libracoder/kiri/kiri; \
+		brew install --cask libracoder/kiri/kiri && \
+		version="$$(sw_vers -productVersion)" && \
+		IFS=. read -r macos_major macos_minor _ <<< "$$version" && \
+		if [ "$$macos_major" -gt 26 ] || { [ "$$macos_major" -eq 26 ] && [ "$$macos_minor" -ge 4 ]; }; then \
+			brew install incoai/tap/splash; \
+		else \
+			echo "skipping Splash (requires macOS 26.4 or newer)"; \
+		fi; \
 	fi
 
 .PHONY: install-tmux
