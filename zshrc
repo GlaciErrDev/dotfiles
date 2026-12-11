@@ -55,9 +55,19 @@ fi
 
 # --- history ---------------------------------------------------------------
 HISTFILE="$HOME/.zsh_history"
-HISTSIZE=10000
 SAVEHIST=10000
+# Appended history can grow 20% beyond SAVEHIST before zsh trims the file.
+HISTSIZE=$(( SAVEHIST * 6 / 5 + 1 ))
 setopt EXTENDED_HISTORY INC_APPEND_HISTORY SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE
+
+# List all available history by default; preserve explicit options and ranges.
+history() {
+  if (( $# == 0 )); then
+    builtin history 1
+  else
+    builtin history "$@"
+  fi
+}
 
 # --- prompt ----------------------------------------------------------------
 # [dir] in red, (venv) in blue, [branch] in green with a dirty/clean marker,
