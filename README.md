@@ -37,6 +37,15 @@ Homebrew setup installs llama.cpp on macOS and Ubuntu. On macOS, it also
 installs Transmission, LocalSend, Search and blueutil. Splash is installed on
 macOS 26.4 or later.
 
+## LazyVim
+
+Setup installs Neovim and the default LazyVim plugins. Start the editor with
+`nv` or `nvim`; add plugin overrides in `nvim/lua/plugins/` as needed.
+
+When adopting an existing Neovim installation, setup preserves its configuration,
+data, state, and cache alongside their original paths with a `.before-dotfiles`
+suffix (and a number if needed).
+
 ## Updating
 
 ```bash

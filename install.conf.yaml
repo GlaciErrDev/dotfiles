@@ -15,6 +15,10 @@
     description: Preserve lazygit config and state
     stdout: true
     stderr: true
+  - command: sh scripts/prepare-nvim.sh
+    description: Preserve existing Neovim files
+    stdout: true
+    stderr: true
 
 - create:
   - ~/.gem
@@ -38,6 +42,10 @@
     ~/.config/stylua.toml: config/stylua.toml
     ~/.config/yapf: config/yapf
     # Do not remove a destination if the preparation step failed.
+    ~/.config/nvim:
+      path: nvim
+      force: false
+      relink: false
     ~/.config/lazygit/config.yml:
       path: lazygit/config.yml
       force: false

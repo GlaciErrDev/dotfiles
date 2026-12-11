@@ -23,6 +23,7 @@ setup: install-prerequisites \
   install-rust \
   install-fzf \
   relink-dotfiles \
+  install-lazyvim \
   post-install \
   install-integrations \
   install-containers ## Install development environment
@@ -89,6 +90,8 @@ install-brew-packages: ## Install brew packages
 	  zoxide \
 	  imagemagick \
 	  font-symbols-only-nerd-font \
+	  neovim \
+	  tree-sitter-cli \
 	  llama.cpp
 
 # Install configured applications, including macOS-specific packages.
@@ -231,6 +234,14 @@ install-fzf: ## Install fzf
 relink-dotfiles: ## Re-apply all dotbot links
 	@printf "\033[92m=========Re-apply dotfiles links=========\033[0m\n\n"
 	@./install.sh
+
+# Install the default LazyVim plugins after linking the config and installing tools.
+.PHONY: install-lazyvim
+install-lazyvim: ## Install and verify LazyVim plugins
+	@if [ ! -L "$(HOME)/.config/nvim" ] || [ "$$(cd "$(HOME)/.config/nvim" && pwd -P)" != "$$(cd nvim && pwd -P)" ]; then \
+		echo "error: run make install-dotfiles before installing LazyVim" >&2; exit 1; \
+	fi
+	@PATH="$(PATH)" XDG_CONFIG_HOME="$(HOME)/.config" NVIM_APPNAME=nvim nvim --headless "+luafile scripts/check-lazyvim.lua" +qa
 
 # Configure application integrations after their packages and dotfiles exist.
 .PHONY: install-integrations
