@@ -97,7 +97,7 @@ install-brew-packages: ## Install brew packages
 # Install configured applications, including macOS-specific packages.
 .PHONY: install-config-packages
 install-config-packages: ## Install tools and applications used by the configs
-	@PATH="$(PATH)" brew install bun docker docker-compose lazygit lazydocker zig
+	@PATH="$(PATH)" brew install bun docker docker-compose lazygit lazydocker
 	@if [ "$$(uname)" = "Darwin" ]; then \
 		brew install blueutil ffmpeg libpq mpv yt-dlp reattach-to-user-namespace \
 		  openssl@3 readline sqlite xz zlib tcl-tk pkgconf && \
@@ -110,6 +110,8 @@ install-config-packages: ## Install tools and applications used by the configs
 		else \
 			echo "skipping Splash (requires macOS 26.4 or newer)"; \
 		fi; \
+	elif [ "$$(uname)" = "Linux" ]; then \
+		brew install zig; \
 	fi
 
 .PHONY: install-tmux

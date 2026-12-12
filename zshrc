@@ -30,18 +30,10 @@ fi
 path-prepend /usr/local/sbin "$HOME/.local/bin" "$HOME/bin"
 
 # --- completions -----------------------------------------------------------
-# Native compinit (replaces oh-my-zsh): the completion dump is cached and
-# re-scanned at most once a day (the marker file holds today's date).
 autoload -Uz compinit
 comp_dump="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/compdump"
 mkdir -p "${comp_dump:h}"
-comp_day="${comp_dump}.day"
-if [[ -f "$comp_dump" && -f "$comp_day" && $(<"$comp_day") == "$(date +%Y-%m-%d)" ]]; then
-  compinit -C -d "$comp_dump"
-else
-  compinit -d "$comp_dump"
-  date +%Y-%m-%d > "$comp_day"
-fi
+compinit -d "$comp_dump"
 
 # --- history ---------------------------------------------------------------
 HISTFILE="$HOME/.zsh_history"
@@ -63,7 +55,7 @@ setopt PROMPT_SUBST
 
 __prompt_info() {
   local info="" branch
-  [[ -n $VIRTUAL_ENV ]] && info+=" $(virtualenv_info)"
+  [[ -n $VIRTUAL_ENV ]] && info+=" (${${VIRTUAL_ENV:t}:-/})"
   if branch=$(git symbolic-ref --quiet --short HEAD 2>/dev/null) ||
       branch=$(git rev-parse --short HEAD 2>/dev/null); then
     if [[ -n $(git status --porcelain 2>/dev/null) ]]; then
@@ -91,12 +83,9 @@ export LANG=en_US.UTF-8
 # ignores the dotbot-linked ~/.config
 export XDG_CONFIG_HOME="$HOME/.config"
 
-# Preserve an existing Java selection; otherwise try the configured JDK and
-# the platform's default JDK discovery.
+# Preserve an existing Java selection; otherwise use the platform default.
 if [[ -z "${JAVA_HOME:-}" ]]; then
-  if [[ -d /Library/Java/JavaVirtualMachines/jdk-16.0.2.jdk/Contents/Home ]]; then
-    export JAVA_HOME=/Library/Java/JavaVirtualMachines/jdk-16.0.2.jdk/Contents/Home
-  elif [[ -x /usr/libexec/java_home ]]; then
+  if [[ -x /usr/libexec/java_home ]]; then
     if java_home_value=$(/usr/libexec/java_home 2>/dev/null); then
       export JAVA_HOME="$java_home_value"
     fi
@@ -136,9 +125,6 @@ if command -v brew >/dev/null 2>&1; then
   [[ -d "$libpq_prefix/bin" ]] && path-prepend "$libpq_prefix/bin"
   unset libpq_prefix
 fi
-
-# Zig
-path-append "$HOME/Downloads/zig-macos"
 
 # opencode
 path-prepend "$HOME/.opencode/bin"
