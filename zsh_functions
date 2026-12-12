@@ -31,25 +31,30 @@ function git_current_branch() {
 
 # Select TMUX session or create new one
 function tmx() {
-    session_id=""
-    list_sessions=$(tmux list-sessions)
-    if [ $? -eq 0 ]; then
-        num_sessions=$(echo ${list_sessions} | wc -l | awk '{print $1}')
-        if [ ${num_sessions} -eq 1 ]; then
-            session_id=$(echo ${list_sessions} | awk '{print $1}' | sed 's|:||')
-            tmux a
-        else
-            session=$(echo ${list_sessions} | fzf \
-                --prompt="Active TMUX Session:" \
-                --height=25% \
-                --layout=reverse \
-                --border)
-            session_id=$(echo ${session} | awk '{print $1}' | sed 's|:||')
-            tmux a -t ${session_id}
-        fi
-    else
+    local session_list selected
+    local -a sessions
+
+    if ! session_list=$(tmux list-sessions -F '#{session_id} #{session_name}: #{session_windows} windows#{?session_attached, (attached),}') || [[ -z $session_list ]]; then
         tmux
+        return
     fi
+
+    sessions=("${(@f)session_list}")
+    if (( ${#sessions} == 1 )); then
+        selected=$sessions[1]
+    else
+        selected=$(printf '%s\n' "${sessions[@]}" | fzf \
+            --prompt="Active TMUX Session:" \
+            --height=50% \
+            --layout=reverse \
+            --border \
+            --delimiter=' ' \
+            --with-nth=2.. \
+            --preview='tmux capture-pane -p -t {1}') || return
+    fi
+
+    [[ -n $selected ]] || return 0
+    tmux attach-session -t "${selected%% *}"
 }
 
 # Shell wrapper that provides the ability to change the current working directory when exiting Yazi
