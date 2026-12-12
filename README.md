@@ -43,7 +43,9 @@ Setup installs Neovim and the configured LazyVim plugins. Start the editor with
 `nv` or `nvim`; without a file argument, it opens an empty unnamed buffer. Add
 plugin overrides in `nvim/lua/plugins/` as needed. Relative line numbers,
 Markdown concealment, UI animations, and LazyVim's terminal and terminal-based
-lazygit shortcuts are disabled.
+lazygit shortcuts are disabled. The window bar shows the listed-buffer count,
+current path, and hostname. Use `<leader>,` or `<leader>fb` to pick a buffer;
+`<leader>` is Space.
 
 `<leader>qq` saves modified existing files and discards unsaved new and scratch
 buffers before quitting. It stops if an existing file changed on disk or a save
