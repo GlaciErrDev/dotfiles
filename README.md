@@ -39,8 +39,15 @@ macOS 26.4 or later.
 
 ## LazyVim
 
-Setup installs Neovim and the default LazyVim plugins. Start the editor with
-`nv` or `nvim`; add plugin overrides in `nvim/lua/plugins/` as needed.
+Setup installs Neovim and the configured LazyVim plugins. Start the editor with
+`nv` or `nvim`; without a file argument, it opens an empty unnamed buffer. Add
+plugin overrides in `nvim/lua/plugins/` as needed. Relative line numbers,
+Markdown concealment, UI animations, and LazyVim's terminal and terminal-based
+lazygit shortcuts are disabled.
+
+`<leader>qq` saves modified existing files and discards unsaved new and scratch
+buffers before quitting. It stops if an existing file changed on disk or a save
+fails. Mason installs the configured language tools automatically.
 
 When adopting an existing Neovim installation, setup preserves its configuration,
 data, state, and cache alongside their original paths with a `.before-dotfiles`
