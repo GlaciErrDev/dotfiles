@@ -1,24 +1,16 @@
 # --- PATH helpers -------------------------------------------------------
-# Idempotent PATH mutation: no-ops when the directory is already in PATH,
-# so re-sourcing this file (or starting inside a shell that already ran it)
-# can never create duplicate entries.
+# Add entries once without changing the precedence of existing entries.
 path-prepend() {
   local dir
-  for dir in "$@"; do
-    case ":${PATH}:" in
-      *":${dir}:"*) ;;
-      *) PATH="${dir}:${PATH}" ;;
-    esac
+  for dir; do
+    [[ ":$PATH:" == *":$dir:"* ]] || PATH="$dir:$PATH"
   done
 }
 
 path-append() {
   local dir
-  for dir in "$@"; do
-    case ":${PATH}:" in
-      *":${dir}:"*) ;;
-      *) PATH="${PATH}:${dir}" ;;
-    esac
+  for dir; do
+    [[ ":$PATH:" == *":$dir:"* ]] || PATH="$PATH:$dir"
   done
 }
 
@@ -35,9 +27,7 @@ else
   unset brew_bin
 fi
 
-path-prepend /usr/local/sbin
-path-prepend "$HOME/.local/bin"
-path-prepend "$HOME/bin"
+path-prepend /usr/local/sbin "$HOME/.local/bin" "$HOME/bin"
 
 # --- completions -----------------------------------------------------------
 # Native compinit (replaces oh-my-zsh): the completion dump is cached and
@@ -58,15 +48,12 @@ HISTFILE="$HOME/.zsh_history"
 SAVEHIST=10000
 # Appended history can grow 20% beyond SAVEHIST before zsh trims the file.
 HISTSIZE=$(( SAVEHIST * 6 / 5 + 1 ))
-setopt EXTENDED_HISTORY INC_APPEND_HISTORY SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE
+setopt EXTENDED_HISTORY SHARE_HISTORY HIST_IGNORE_DUPS HIST_IGNORE_SPACE
 
 # List all available history by default; preserve explicit options and ranges.
 history() {
-  if (( $# == 0 )); then
-    builtin history 1
-  else
-    builtin history "$@"
-  fi
+  (( $# )) || set -- 1
+  builtin history "$@"
 }
 
 # --- prompt ----------------------------------------------------------------
@@ -88,7 +75,7 @@ __prompt_info() {
   print -r -- "$info"
 }
 
-PROMPT=$'%F{red}[%~]%f%F{blue}$(__prompt_info)%f %F{blue}->%f '
+PROMPT='%F{red}[%~]%f%F{blue}$(__prompt_info)%f %F{blue}->%f '
 
 source $HOME/.aliases
 source $HOME/.zsh_functions
@@ -103,7 +90,6 @@ export LANG=en_US.UTF-8
 # without it, macOS falls back to ~/Library/Application Support and
 # ignores the dotbot-linked ~/.config
 export XDG_CONFIG_HOME="$HOME/.config"
-
 
 # Preserve an existing Java selection; otherwise try the configured JDK and
 # the platform's default JDK discovery.
@@ -120,9 +106,8 @@ if [[ -z "${JAVA_HOME:-}" ]]; then
   fi
 fi
 
-# golang
+# Go
 path-append "$(go env GOPATH)/bin"
-# golang end
 
 # Pyenv
 export PYENV_VIRTUALENV_DISABLE_PROMPT=1
@@ -130,25 +115,17 @@ export PYENV_ROOT="$HOME/.pyenv"
 path-prepend "$PYENV_ROOT/bin"
 eval "$(pyenv init --path)"
 eval "$(pyenv virtualenv-init -)"
-# pyenv end
 
 # Nodenv
 path-prepend "$HOME/.nodenv/bin"
 eval "$(nodenv init -)"
-# nodenv end
 
 # Zoxide
 eval "$(zoxide init --cmd cd zsh)"
-# zoxide end
 
 path-prepend "$HOME/.npm-global/bin"
 
-
-# --files: List files that would be searched but do not search
-# --no-ignore: Do not respect .gitignore, etc...
-# --hidden: Search hidden files and folders
-# --follow: Follow symlinks
-# --glob: Additional conditions for search (in this case ignore everything in the .git/ folder)
+# Let fzf find hidden and ignored files, except .git.
 export FZF_DEFAULT_COMMAND='rg --files --no-ignore --hidden --follow --glob "!.git/*"'
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
@@ -169,9 +146,7 @@ path-prepend "$HOME/.opencode/bin"
 # Preserve an explicit Docker endpoint. Linux defaults to rootless Podman;
 # macOS uses the selected Docker context instead.
 if [[ "$(uname -s)" == Linux ]]; then
-  if [[ -z "${DOCKER_HOST:-}" ]]; then
-    export DOCKER_HOST="unix://${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/podman/podman.sock"
-  fi
+  [[ -n "${DOCKER_HOST:-}" ]] || export DOCKER_HOST="unix://${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/podman/podman.sock"
   export PODMAN_COMPOSE_WARNING_LOGS=false
 fi
 
