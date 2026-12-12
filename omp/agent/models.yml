@@ -4,19 +4,11 @@ providers:
     api: openai-responses
     apiKey: dummy
     models:
-      - id: unsloth/Inkling-2-Mini-GGUF:UD-Q4_K_M
-        name: Inkling 2 Mini (UD-Q4_K_M)
+      - id: mlx-community/Qwen4-35B-A3B-4bit
+        name: Qwen4 35B A3B (MLX 4-bit)
         reasoning: true
         input: [text, image]
-        contextWindow: 1010000
-        maxTokens: 32000
-        thinkingLevelMap:
-          xhigh: xhigh
-      - id: unsloth/Inkling-2-Mini-GGUF:UD-Q8_K_XL
-        name: Inkling 2 Mini (UD-Q8_K_XL)
-        reasoning: true
-        input: [text, image]
-        contextWindow: 1010000
+        contextWindow: 1048576
         maxTokens: 32000
         thinkingLevelMap:
           xhigh: xhigh

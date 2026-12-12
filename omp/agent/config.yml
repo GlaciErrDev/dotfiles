@@ -36,3 +36,4 @@ task:
     task: "@smol"
     reviewer: "@smol"
     security-reviewer: "@smol"
+hideThinkingBlock: true
