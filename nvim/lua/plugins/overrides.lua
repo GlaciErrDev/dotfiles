@@ -1,4 +1,22 @@
 return {
+  {
+    "LazyVim/LazyVim",
+    opts = {
+      colorscheme = function()
+        -- Preserve the Night palette when switching from a light startup.
+        require("tokyonight").styles.dark = "night"
+        vim.cmd.colorscheme("tokyonight")
+      end,
+    },
+  },
+  {
+    "folke/tokyonight.nvim",
+    opts = {
+      style = "night",
+      transparent = true,
+      styles = { sidebars = "transparent", floats = "transparent" },
+    },
+  },
   { "akinsho/bufferline.nvim", enabled = false },
   {
     "folke/snacks.nvim",

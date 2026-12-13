@@ -51,7 +51,9 @@ plugin overrides in `nvim/lua/plugins/` as needed. Relative line numbers,
 Markdown concealment, UI animations, and LazyVim's terminal and terminal-based
 lazygit shortcuts are disabled. The window bar shows the listed-buffer count,
 current path, and hostname. Use `<leader>,` or `<leader>fb` to pick a buffer;
-`<leader>` is Space.
+`<leader>` is Space. In terminals that report appearance changes, the Tokyo
+Night Day and Night themes follow the terminal's light and dark modes. Editor,
+sidebar, and floating-window backgrounds inherit the terminal's transparency.
 
 `<leader>qq` saves modified existing files and discards unsaved new and scratch
 buffers before quitting. It stops if an existing file changed on disk or a save
