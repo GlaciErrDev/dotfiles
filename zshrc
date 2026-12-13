@@ -34,6 +34,14 @@ autoload -Uz compinit
 comp_dump="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/compdump"
 mkdir -p "${comp_dump:h}"
 compinit -d "$comp_dump"
+zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}'
+
+# --- line editing ----------------------------------------------------------
+# Support both xterm and rxvt encodings of Ctrl+arrow.
+bindkey '\e[1;5D' backward-word
+bindkey '\e[1;5C' emacs-forward-word
+bindkey '\e[5D' backward-word
+bindkey '\e[5C' emacs-forward-word
 
 # --- history ---------------------------------------------------------------
 HISTFILE="$HOME/.zsh_history"

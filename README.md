@@ -37,6 +37,12 @@ Homebrew setup installs llama.cpp on macOS and Ubuntu. On macOS, it also
 installs Transmission, LocalSend, Search and blueutil. Splash is installed on
 macOS 26.4 or later.
 
+## Shell
+
+Tab completion ignores ASCII letter case; Zsh's matcher does not fold
+multibyte letters. Ctrl+Left and Ctrl+Right move by word. Run `exec zsh` in
+an existing shell to load changes.
+
 ## LazyVim
 
 Setup installs Neovim and the configured LazyVim plugins. Start the editor with
