@@ -2,6 +2,9 @@
 # Install and verify the applications referenced by the dotfiles.
 set -euo pipefail
 
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+bash "$repo_root/scripts/apply-antigravity-theme.sh"
+
 if ! command -v omp >/dev/null 2>&1; then
   curl -fsSL https://omp.sh/install | sh -s -- --binary
 fi

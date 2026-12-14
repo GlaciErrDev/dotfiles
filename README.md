@@ -63,6 +63,12 @@ When adopting an existing Neovim installation, setup preserves its configuration
 data, state, and cache alongside their original paths with a `.before-dotfiles`
 suffix (and a number if needed).
 
+## Antigravity CLI
+
+Antigravity CLI follows terminal appearance: light mode uses the terminal palette,
+and dark mode uses Tokyo Night. `make setup` applies only these color settings
+while preserving machine-specific preferences such as trusted workspaces.
+
 ## Updating
 
 ```bash
