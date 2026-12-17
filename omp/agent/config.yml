@@ -8,7 +8,7 @@ tools:
 dev:
   autoqa: false
 personality: pragmatic
-defaultThinkingLevel: xhigh
+defaultThinkingLevel: high
 textVerbosity: low
 includeWorkspaceTree: false
 statusLine:
@@ -16,7 +16,7 @@ statusLine:
 composer:
   shape: box
 modelRoles:
-  default: openai-codex/gpt-6.1-terra:max
+  default: openai-codex/gpt-6-luna
   smol: openai-codex/gpt-6-luna
 workspace:
   additionalDirectories:
