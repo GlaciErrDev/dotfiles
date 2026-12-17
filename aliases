@@ -1,5 +1,16 @@
 # OMP
 alias omp='OTEL_EXPORTER_OTLP_ENDPOINT="http://127.0.0.1:4318" OTEL_SERVICE_NAME="omp-agent" OTEL_METRIC_EXPORT_INTERVAL=10000 omp'
+function omps() {
+    local model selected
+
+    if ! model=$(curl -fsS http://127.0.0.1:8899/v1/models | jq -er '.data[0].id'); then
+        print -u2 'Could not get the served model from Splash'
+        return 1
+    fi
+
+    selected="splash/${model}:xhigh"
+    omp --model "$selected" --smol "$selected" "$@"
+}
 # OpenCode
 alias oc='OPENCODE_ENABLE_TELEMETRY=1 OPENCODE_OTLP_ENDPOINT="http://127.0.0.1:4317" OPENCODE_OTLP_METRICS_INTERVAL=1000 OPENCODE_RESOURCE_ATTRIBUTES="service.name=opencode-app,deployment.environment=development" opencode'
 

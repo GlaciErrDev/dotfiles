@@ -12,5 +12,13 @@ providers:
         maxTokens: 32000
         thinkingLevelMap:
           xhigh: xhigh
+      - id: AtomicChat/Qwen4-35B-A3B-Uncensored-MLX-AD-6bit
+        name: Qwen4 35B A3B Uncensored (MLX AD 6-bit)
+        reasoning: true
+        input: [text, image]
+        contextWindow: 1048576
+        maxTokens: 32000
+        thinkingLevelMap:
+          xhigh: xhigh
     compat:
       supportsDeveloperRole: true
