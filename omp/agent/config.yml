@@ -8,7 +8,7 @@ tools:
 dev:
   autoqa: false
 personality: pragmatic
-defaultThinkingLevel: high
+defaultThinkingLevel: max
 textVerbosity: low
 includeWorkspaceTree: false
 statusLine:
